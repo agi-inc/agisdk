@@ -260,7 +260,7 @@ def main() -> None:
     )
     p.add_argument("--eval-api-key", default="", help="REAL-Evals API key (optional)")
     p.add_argument("--run-name", default=default_name)
-    p.add_argument("--run-id", default="ce41693c-babe-4192-a932-d45e45804308")
+    p.add_argument("--run-id", default=os.getenv("REAL_RUN_ID", ""))
     args = p.parse_args()
 
     model = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))

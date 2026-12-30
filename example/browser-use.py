@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import json
+import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -169,7 +170,7 @@ def main() -> None:
     api_key = ""
 
     # Use your existing run_id or generate a new one
-    run_id = "b0c2f93d0c461eed5b99b51ed6e934baa600ba0907185edd93c949ab20f34d21"
+    run_id = os.environ.get("REAL_RUN_ID", "")
 
     p = argparse.ArgumentParser("Browser-Use benchmark")
     p.add_argument("--api-key", default=api_key)

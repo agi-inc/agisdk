@@ -189,7 +189,7 @@ def run_task(task: dict, run_id: str, headless: bool = True) -> dict:
 def main():
     p = argparse.ArgumentParser("NovaAct Local Tasks")
     p.add_argument("--filter", default="", help="Task ID filter (empty for all tasks)")
-    p.add_argument("--run-id", default="b0c2f93d0c461eed5b99b51ed6e934baa600ba0907185edd93c949ab20f34d21")
+    p.add_argument("--run-id", default=os.environ.get("REAL_RUN_ID", ""))
     p.add_argument("--no-headless", action="store_false")
     args = p.parse_args()
 
