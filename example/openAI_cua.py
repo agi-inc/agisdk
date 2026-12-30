@@ -477,7 +477,7 @@ def main() -> None:
     argp.add_argument("--no-headless", action="store_true")
     argp.add_argument("--api-key", default=os.getenv("REALEVALS_API_KEY", ""))
     argp.add_argument("--run-name", default=default_name)
-    argp.add_argument("--run-id", default="aba700cf-447a-4dc7-84eb-c50ca5df78b8")
+    argp.add_argument("--run-id", default=os.getenv("REAL_RUN_ID", ""))
     args = argp.parse_args()
 
     run_id = args.run_id

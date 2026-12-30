@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -158,7 +159,7 @@ def main() -> None:
     run_name = f"NovaAct_{ts}"
     api_key = ""
     # run_id = get_run_id(api_key, model_name, run_name)
-    run_id = "b0c2f93d0c461eed5b99b51ed6e934baa600ba0907185edd93c949ab20f34d21"
+    run_id = os.environ.get("REAL_RUN_ID", "")
 
     p = argparse.ArgumentParser("NovaAct benchmark")
     p.add_argument("--api-key", default=api_key)
